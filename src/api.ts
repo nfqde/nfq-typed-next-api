@@ -9,7 +9,6 @@ export type TypedRouteType = <
         headers?: Headers | Map<string, number | string | readonly string[]>;
         message?: unknown;
         status: HTTP_STATUS;
-        // eslint-disable-next-line no-undef
         stream?: NodeJS.ReadableStream;
     },
     REQUEST extends NextApiRequest = NextApiRequest,
@@ -51,6 +50,7 @@ export const TypedRoute: TypedRouteType = (method, handler) => (
 
         if (response.stream) {
             response.stream.pipe(res);
+
             return;
         }
 

@@ -23,10 +23,9 @@ export type ApiRequestBody<T extends ApiMethod> = Parameters<T>[3];
 // eslint-disable-next-line @nfq/no-magic-numbers
 export type ApiRequestMethod<T extends ApiMethod> = Parameters<T>[2];
 
-// eslint-disable-next-line @nfq/no-magic-numbers
 export type RepositoryRequestBody<T extends RepositoryMethod>
     = Parameters<T>[1]['arg'] extends {body: any} ? Parameters<T>[1]['arg']['body'] : undefined;
-// eslint-disable-next-line @nfq/no-magic-numbers
+
 export type RepositoryRequestMethod<T extends RepositoryMethod>
     = Parameters<T>[1]['arg'] extends {method: any} ? Parameters<T>[1]['arg']['method'] : undefined;
 
@@ -60,7 +59,7 @@ export type MutationRepositoryOptions<T extends RepositoryMethod> = {
 } & (RepositoryRequestBody<T> extends undefined ? Omit<{body: never}, 'body'> : {body: RepositoryRequestBody<T>})
 & (
     RepositoryRequestMethod<T> extends HTTP_METHODS.GET
-    ? Omit<{method: never}, 'method'> : {method: RepositoryRequestMethod<T>}
+        ? Omit<{method: never}, 'method'> : {method: RepositoryRequestMethod<T>}
 );
 
 export type MutationRepoArgs<B, M> = {arg: {body: B; method: M}};
@@ -90,7 +89,6 @@ export const fetcher = async <T extends ApiMethod>(
 
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (!method) {
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         usedMethod = body ? 'POST' : 'GET';
     }
 
@@ -118,7 +116,7 @@ export const fetcher = async <T extends ApiMethod>(
         } catch {
             error = new ApiError<T>(
                 response.status,
-                data as ApiResponse<T>['message']
+                data
             );
         }
 
@@ -129,10 +127,9 @@ export const fetcher = async <T extends ApiMethod>(
 
     try {
         responseData = await response.text();
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+
         return JSON.parse(responseData) as ApiResponse<T>['data'];
     } catch {
-        // eslint-disable-next-line no-undefined
         return responseData;
     }
 };
@@ -204,7 +201,7 @@ export const mutationFetcher = async <T extends ApiMethod>(
         } catch {
             error = new ApiError<T>(
                 response.status,
-                data as ApiResponse<T>['message']
+                data
             );
         }
 
@@ -212,7 +209,6 @@ export const mutationFetcher = async <T extends ApiMethod>(
     }
 
     if (response.status === HTTP_STATUS.NO_CONTENT) {
-        // eslint-disable-next-line no-undefined
         return null;
     }
 
@@ -220,10 +216,9 @@ export const mutationFetcher = async <T extends ApiMethod>(
 
     try {
         responseData = await response.text();
-        // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+
         return JSON.parse(responseData) as ApiResponse<T>['data'];
     } catch {
-        // eslint-disable-next-line no-undefined
         return responseData;
     }
 };

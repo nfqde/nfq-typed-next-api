@@ -112,9 +112,9 @@ export const useInfiniteApi = <T extends ApiMethod>(
     } as SWRInfiniteResponse<Jsonify<ApiResponse<T>['data']>, RepositoryError>;
 };
 
-type RepositorySwrOptions<T extends RepositoryMethod> =
-    SWRConfiguration<RepositoryResponse<T>, RepositoryError, BareFetcher<RepositoryResponse<T>>>
-    & {body: Parameters<T>};
+type RepositorySwrOptions<T extends RepositoryMethod>
+    = SWRConfiguration<RepositoryResponse<T>, RepositoryError, BareFetcher<RepositoryResponse<T>>>
+        & {body: Parameters<T>};
 
 /**
  * Get request hook.
