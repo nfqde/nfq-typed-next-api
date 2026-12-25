@@ -1,11 +1,10 @@
-/* eslint-disable array-func/prefer-array-from */
 import babel from '@rollup/plugin-babel';
 import commonjs from '@rollup/plugin-commonjs';
 import resolve from '@rollup/plugin-node-resolve';
 import cleaner from 'rollup-plugin-cleaner';
 
-// eslint-disable-next-line import/extensions, quotes
-import pkg from './package.json' with { type: "json" };
+// eslint-disable-next-line import/extensions
+import pkg from './package.json' with {type: 'json'};
 
 const globals = {};
 
