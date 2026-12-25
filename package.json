@@ -33,14 +33,16 @@
     "cypress/support/**"
   ],
   "scripts": {
-    "build": "rollup -c && pnpm tsc",
+    "postinstall": "cypress install",
+    "build": "rollup -c && pnpm tsc -p tsconfig-build.json",
     "deploy": "standard-version && git push --follow-tags origin main && pnpm publish",
     "lint": "pnpm eslint ./src --ext='.js' --ext='.jsx' --ext='.ts' --ext='.tsx'",
     "lint:report": "pnpm eslint --output-file eslint_report.json --format json --ext='.js, .jsx, .ts, .tsx' ./src",
     "merge:files": "pnpm mochawesome-merge \"./cypress/reports/mochawesome*.json\" > \"./cypress/reports/index.json\"",
     "prepublishOnly": "pnpm run build",
     "test": "pnpm cross-env CYPRESS_INTERNAL_BROWSER_CONNECT_TIMEOUT=300000 pnpm cypress run --component && pnpm merge:files",
-    "test:open": "pnpm cross-env NODE_ENV=test pnpm cypress open --component"
+    "test:open": "pnpm cross-env NODE_ENV=test pnpm cypress open --component",
+    "check:types": "pnpm tsc --noEmit"
   },
   "peerDependencies": {
     "next": ">= 12.0.0",

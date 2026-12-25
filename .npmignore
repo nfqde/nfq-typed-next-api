@@ -7,12 +7,15 @@ babel.config.js
 .eslintrc
 .eslintrc.js
 .eslintrc.json
+eslint.config.mjs
 
 # git
 .github
 .gitignore
 .gitattributes
 **/.gitkeep
+.history
+.vscode
 
 # testing
 .nyc_output
@@ -23,11 +26,13 @@ horusec-config.json
 
 # builds
 tsconfig.json
+tsconfig-build.json
 tsconfig.tsbuildinfo
 rollup.config.mjs
 
 # package src
 pnpm-lock.yaml
+pnpm-workspace.yaml
 src
 
 .npmrc
