@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import coverage from '@cypress/code-coverage/task';
 import {defineConfig} from 'cypress';
 
@@ -15,7 +14,8 @@ export default defineConfig({
              * @returns Webpack configuration.
              */
             webpackConfig() {
-                const config: Configuration = {
+                const config: Configuration & {devServer: {allowedHosts: 'all'}} = {
+                    devServer: {allowedHosts: 'all'},
                     module: {
                         rules: [
                             {
