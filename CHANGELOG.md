@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.8.1](https://github.com/nfqde/nfq-typed-next-api/compare/v1.8.0...v1.8.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **Cypress:** accept every host in the component dev server ([#54](https://github.com/nfqde/nfq-typed-next-api/issues/54)) ([1891fbd](https://github.com/nfqde/nfq-typed-next-api/commit/1891fbda6192c5f15b714afd1b3fb5ce110ed5e9))
+
 ## [1.8.0](https://github.com/nfqde/nfq-typed-next-api/compare/v1.7.0...v1.8.0) (2025-11-16)
 
 
