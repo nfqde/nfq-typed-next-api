@@ -6,4 +6,4 @@ dist
 node_modules
 cypress/reports/
 tsconfig.tsbuildinfo
-types
+/types
