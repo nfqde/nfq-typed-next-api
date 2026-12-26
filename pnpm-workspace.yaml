@@ -1,0 +1,9 @@
+allowBuilds:
+  cypress: false
+  esbuild: false
+  sharp: false
+minimumReleaseAgeExclude:
+  - "@nfq/*"
+  - webpack@5.114.4
+  - eslint-plugin-jsdoc@65.10.1
+  - webpack-cli@8.0.0
